@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Guia instrutivo offline em vídeo, imagem e exercícios de fixação." />
+  <title>Guia Instrutivo</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+  <div class="container header-content">
+    <div class="header-brand">
+      <img src="assets/logo.webp" alt="Logo do projeto" class="app-logo" />
+      <div>
+        <h1 id="app-title">Orientação sobre Dor Pós-Operatória</h1>
+        <p id="app-subtitle" class="subtitle">Material educativo em vídeo, esquema visual e exercícios (offline)</p>
+      </div>
+    </div>
+    <!-- <span class="badge-offline" title="Conteúdo embutido para acesso sem internet">Offline</span> -->
+  </div>
+</header>
+
+  <nav class="tab-bar" aria-label="Navegação principal">
+    <div class="container tab-list" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-video">
+        Vídeo
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-imagem">
+        Infográfico
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-exercicios">
+        Exercícios
+      </button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- SEÇÃO 1: VÍDEO INSTRUTIVO -->
+    <section id="tab-video" class="tab-panel active" role="tabpanel">
+      <div class="card">
+        <div class="video-wrapper">
+          <video
+            id="instruction-video"
+            controls
+            playsinline
+            preload="metadata"
+          >
+            <source src="assets/video-instrutivo.mp4" type="video/mp4" />
+            Seu dispositivo não suporta a reprodução de vídeo HTML5.
+          </video>
+        </div>
+
+        <div class="card-body">
+          <h2 id="video-title">Vídeo de Orientação</h2>
+          <p id="video-description" class="muted-text">
+            Assista à demonstração completa ou selecione um capítulo abaixo.
+          </p>
+
+          <div class="chapters-section">
+            <h3>Capítulos</h3>
+            <div id="chapters-list" class="chapters-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: IMAGEM INSTRUTIVA COM ZOOM -->
+    <section id="tab-imagem" class="tab-panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="image-toolbar">
+          <span class="zoom-hint">Use pinça, roda do mouse ou os botões para ampliar</span>
+          <div class="zoom-controls">
+            <button type="button" id="btn-zoom-out" class="icon-btn" aria-label="Diminuir zoom">−</button>
+            <span id="zoom-level" class="zoom-indicator">100%</span>
+            <button type="button" id="btn-zoom-in" class="icon-btn" aria-label="Aumentar zoom">+</button>
+            <button type="button" id="btn-zoom-reset" class="text-btn">Resetar</button>
+            <button type="button" id="btn-fullscreen" class="text-btn">Tela cheia</button>
+          </div>
+        </div>
+
+        <div id="image-viewport" class="image-viewport" tabindex="0" aria-label="Área da imagem instrutiva com zoom">
+          <img
+            id="instruction-image"
+            src="assets/imagem-instrutiva.webp"
+            alt="Diagrama instrutivo detalhado"
+            draggable="false"
+          />
+        </div>
+
+        <div class="card-body">
+          <h2 id="image-title">Infográfico</h2>
+          <p id="image-description" class="muted-text">
+            Toque duas vezes sobre a imagem para alternar entre o tamanho normal e ampliado.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: EXERCÍCIOS DE FIXAÇÃO -->
+    <section id="tab-exercicios" class="tab-panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="card-body">
+          <div class="quiz-header">
+            <div>
+              <h2>Exercícios de Fixação</h2>
+              <p class="muted-text">Escolha uma alternativa para ver o feedback imediato e a justificativa.</p>
+            </div>
+            <button type="button" id="btn-reset-quiz" class="text-btn">Reiniciar</button>
+          </div>
+
+          <div class="progress-wrapper">
+            <div class="progress-bar">
+              <div id="quiz-progress-fill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="quiz-progress-text" class="progress-text">0 de 10 respondidas</span>
+          </div>
+
+          <!-- Navegador rápido entre as 10 questões -->
+          <div id="quiz-nav-pills" class="quiz-pills" aria-label="Navegação entre questões"></div>
+
+          <!-- Resumo final (exibido quando todas forem respondidas) -->
+          <div id="quiz-summary" class="quiz-summary" hidden></div>
+
+          <!-- Área da questão atual -->
+          <article id="quiz-stage" class="quiz-stage">
+            <div class="question-meta">
+              <span id="question-counter" class="question-badge">Questão 1 de 10</span>
+              <button type="button" id="btn-toggle-hint" class="hint-btn" aria-expanded="false">
+                💡 Ver dica
+              </button>
+            </div>
+
+            <div id="hint-box" class="hint-box" hidden></div>
+
+            <h3 id="question-text" class="question-text"></h3>
+
+            <div id="options-list" class="options-list" role="radiogroup"></div>
+
+            <div id="feedback-box" class="feedback-box" hidden></div>
+
+            <div class="quiz-footer">
+              <button type="button" id="btn-prev-question" class="text-btn">← Anterior</button>
+              <button type="button" id="btn-next-question" class="primary-btn">Próxima →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,7 +1,3 @@
-/**
- * CONFIGURAÇÃO CENTRAL DO APLICATIVO
- * Edite os títulos, capítulos do vídeo e questões de fixação neste bloco.
- */
 const APP_CONFIG = {
   title: "Educação em Neurociência da Dor",
   subtitle: "Material educativo em vídeo, esquema visual e exercícios de fixação",
@@ -152,7 +148,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initQuiz();
 });
 
-/* 1. Textos gerais */
 function initTexts() {
   document.title = APP_CONFIG.title;
   document.getElementById("app-title").textContent = APP_CONFIG.title;
@@ -163,7 +158,6 @@ function initTexts() {
   document.getElementById("image-description").textContent = APP_CONFIG.imageDescription;
 }
 
-/* 2. Navegação por abas */
 function initTabs() {
   const buttons = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".tab-panel");
@@ -187,7 +181,6 @@ function initTabs() {
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
 
-      // Pausa o vídeo automaticamente ao trocar para outra aba
       if (targetId !== "tab-video" && !video.paused) {
         video.pause();
       }
@@ -195,7 +188,6 @@ function initTabs() {
   });
 }
 
-/* 3. Capítulos interativos do vídeo */
 function initVideoChapters() {
   const video = document.getElementById("instruction-video");
   const listEl = document.getElementById("chapters-list");
@@ -240,7 +232,6 @@ function initVideoChapters() {
   });
 }
 
-/* 4. Visualizador de Imagem com Zoom (Botões, Mouse e Touch/Pinça) */
 function initImageZoom() {
   const viewport = document.getElementById("image-viewport");
   const img = document.getElementById("instruction-image");
@@ -375,7 +366,6 @@ function initImageZoom() {
   });
 }
 
-/* 5. Exercícios de Fixação (Quiz Pedagógico com Feedback Imediato) */
 function initQuiz() {
   const STORAGE_KEY = "guia_instrutivo_exercicios_v1";
   const letters = ["A", "B", "C", "D"];
@@ -408,7 +398,7 @@ function initQuiz() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers));
     } catch {
-      // Ignora erro caso armazenamento local esteja bloqueado
+
     }
   };
 
@@ -475,13 +465,12 @@ function initQuiz() {
     counterEl.textContent = `Questão ${currentIndex + 1} de ${total}`;
     questionTextEl.textContent = item.question;
 
-    // Dica
+
     hintBox.textContent = `Dica: ${item.hint}`;
     hintBox.hidden = !hintVisible;
     btnHint.textContent = hintVisible ? "Ocultar dica" : "💡 Ver dica";
     btnHint.setAttribute("aria-expanded", String(hintVisible));
 
-    // Alternativas
     optionsListEl.innerHTML = "";
     item.options.forEach((optionText, optIdx) => {
       const btn = document.createElement("button");
@@ -517,7 +506,6 @@ function initQuiz() {
       optionsListEl.appendChild(btn);
     });
 
-    // Feedback pedagógico imediato após escolha
     if (hasAnswered) {
       const isCorrect = chosenIndex === item.correctIndex;
       const correctLetter = letters[item.correctIndex];
@@ -536,7 +524,7 @@ function initQuiz() {
       feedbackBox.innerHTML = "";
     }
 
-    // Botões de navegação
+
     btnPrev.disabled = currentIndex === 0;
     btnNext.disabled = currentIndex === total - 1;
 
@@ -551,7 +539,7 @@ function initQuiz() {
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
-      // Ignora erro
+
     }
     renderQuestion();
   };

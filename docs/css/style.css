@@ -41,7 +41,6 @@ body {
   padding: 0 16px;
 }
 
-/* Logo no cabeçalho */
 .header-brand {
   display: flex;
   align-items: center;
@@ -57,7 +56,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Cabeçalho respeitando notch do iPhone/Android */
 .app-header {
   background-color: var(--primary);
   color: #ffffff;
@@ -94,7 +92,6 @@ body {
   white-space: nowrap;
 }
 
-/* Navegação por abas */
 .tab-bar {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -126,7 +123,6 @@ body {
   border-bottom-color: var(--accent);
 }
 
-/* Conteúdo e Cards */
 .main-content {
   padding-top: 20px;
   padding-bottom: 24px;
@@ -162,7 +158,6 @@ body {
   font-size: 0.92rem;
 }
 
-/* Player de Vídeo */
 .video-wrapper {
   background: #000000;
   width: 100%;
@@ -229,7 +224,6 @@ body {
   border: 1px solid var(--border);
 }
 
-/* Visualizador de Imagem com Zoom */
 .image-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -344,7 +338,6 @@ body {
   will-change: transform;
 }
 
-/* Exercícios de Fixação (Quiz Pedagógico) */
 .quiz-header {
   display: flex;
   flex-wrap: wrap;
